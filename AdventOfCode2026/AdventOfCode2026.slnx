@@ -2,4 +2,5 @@
   <Project Path="../Utils/Utils.csproj" />
   <Project Path="Day01/Day01.csproj" />
   <Project Path="Day02/Day02.csproj" Id="6a61b5b4-e53b-45ff-bd38-6360ee73d7ac" />
+  <Project Path="Day03/Day03.csproj" Id="e18735e1-70ad-4642-a559-40eb370c69b4" />
 </Solution>
