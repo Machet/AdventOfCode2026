@@ -4,4 +4,5 @@
   <Project Path="Day02/Day02.csproj" Id="6a61b5b4-e53b-45ff-bd38-6360ee73d7ac" />
   <Project Path="Day03/Day03.csproj" Id="e18735e1-70ad-4642-a559-40eb370c69b4" />
   <Project Path="Day04/Day04.csproj" Id="fcf92298-24e5-4ce4-9f78-7d6f7efc8610" />
+  <Project Path="Day05/Day05.csproj" Id="e9415055-f093-4cd2-97fc-873414ce306a" />
 </Solution>
