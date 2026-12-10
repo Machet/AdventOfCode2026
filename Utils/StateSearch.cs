@@ -4,12 +4,13 @@ namespace Utils;
 
 public class StateSearch
 {
-	public interface SearchState<T> 
+	public interface SearchState<T>
 	{
 		T Key { get; }
 		int Length { get; }
 		int ScoreHeuristic { get; }
 		bool IsFinal { get; }
+		int EstimatedLength => Length + ScoreHeuristic;
 
 		IEnumerable<SearchState<T>> GetNextStates();
 	}
@@ -51,37 +52,36 @@ public class StateSearch
 		return bestStates.Where(s => s.Length == lowest).ToList();
 	}
 
-	public static S? FindBestPath<S, SK>(S initialState) where S : class, SearchState<SK>  
+	public static S? FindBestPath<S, SK>(S initialState) where S : class, SearchState<SK>
+	where SK : notnull
 	{
 		var queue = new PriorityQueue<S, int>();
-		queue.Enqueue(initialState, 0);
+		var bestLengths = new Dictionary<SK, int>();
 
-		var lowest = int.MaxValue;
-		var visited = new HashSet<SK>();
-		var states = new List<S>();
+		queue.Enqueue(initialState, initialState.EstimatedLength);
+		bestLengths[initialState.Key] = initialState.Length;
 
 		while (queue.Count > 0)
 		{
 			var state = queue.Dequeue();
+
 			if (state.IsFinal)
-			{
-				states.Add(state);
-				continue;
-			}
+				return state;
 
-			if (visited.Contains(state.Key) || state.Length + state.ScoreHeuristic > lowest)
-			{
+			if (bestLengths.TryGetValue(state.Key, out var best) && state.Length > best)
 				continue;
-			}
-
-			visited.Add(state.Key);
 
 			foreach (var nextState in state.GetNextStates())
 			{
-				queue.Enqueue((S)nextState, state.ScoreHeuristic);
+				var nextKey = nextState.Key;
+				if (!bestLengths.TryGetValue(nextKey, out var knownLength) || nextState.Length < knownLength)
+				{
+					bestLengths[nextKey] = nextState.Length;
+					queue.Enqueue((S)nextState, nextState.EstimatedLength);
+				}
 			}
 		}
 
-		return states.OrderBy(s => s.Length).First();
+		return null;
 	}
 }

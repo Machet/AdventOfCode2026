@@ -174,6 +174,17 @@ public static class ArrayExtensions
 		return array;
 	}
 
+	public static T[,] SetItems<T>(this T[,] array, IEnumerable<ArrayItem<T>> items)
+	{
+		foreach (var item in items)
+		{
+			var point = item.Point;
+			array[point.X, point.Y] = item.Item;
+		}
+
+		return array;
+	}
+
 	public static bool HasEqualValues<T>(this T[,] array, T[,] other)
 	{
 		if (array.GetLength(0) != other.GetLength(0) || array.GetLength(1) != other.GetLength(1))
@@ -278,6 +289,12 @@ public static class ArrayExtensions
 		return point.IsWithin(array)
 		 ? new ArrayItem<T>(point, array[point.X, point.Y])
 		 : null;
+	}
+
+	public static T GetValue<T>(this T[,] array, Point point)
+	{
+		if (!point.IsWithin(array)) throw new Exception();
+		return array[point.X, point.Y];
 	}
 
 	public static IEnumerable<T> GetColumn<T>(this T[,] array, int columnNumber)
