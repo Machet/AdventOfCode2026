@@ -107,4 +107,6 @@ public record class MapDirection(string Value)
 			_ => throw new Exception()
 		};
 	}
+
+	public override string ToString() => Value;
 }

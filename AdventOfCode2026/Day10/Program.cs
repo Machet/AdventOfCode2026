@@ -54,7 +54,7 @@ static int FindClosestPathToShelter(char[,] map, int[,] distMap)
 	var state = new MapState(map, distMap, GetRobotPositions(map).ToList(), 0);
 	var result = StateSearch.FindBestPath<MapState, string>(state);
 	Console.WriteLine(result?.Length);
-	return result!.Length;
+	return (int)result!.Length;
 }
 
 static List<int> GetRobotDistances(char[,] map, int[,] distMap)
@@ -71,11 +71,11 @@ record MapState(char[,] Map, int[,] DistMap, List<Point> CurrentRobotPos, int Mo
 
 	public string Key => _key;
 
-	public int Length => MoveCount;
+	public long Length => MoveCount;
 
 	public bool IsFinal => CurrentRobotPos.All(p => Map.GetValue(p) == 'S');
 
-	public int ScoreHeuristic => GetDistancesToTargets();
+	public long ScoreHeuristic => GetDistancesToTargets();
 
 	public IEnumerable<SearchState<string>> GetNextStates()
 		=> Directions.Select(GetStateInDirection).ToList();

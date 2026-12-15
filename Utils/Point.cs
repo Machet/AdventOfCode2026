@@ -89,7 +89,7 @@ public record Point(int X, int Y)
 	public int ManhattanDistance(Point end)
 	{
 		return Math.Abs(X - end.X) + Math.Abs(Y - end.Y);
-	}
+	}	
 
 	public static Vector operator *(Point a, int value) => new Vector(a.X * value, a.Y * value);
 	public static Vector operator +(Point a, Point b) => new Vector(a.X + b.X, a.Y + b.Y);
@@ -97,4 +97,14 @@ public record Point(int X, int Y)
 	public static Point operator +(Point point, Vector vec) => new Point(point.X + vec.X, point.Y + vec.Y);
 	public static Point operator -(Point point, Vector vec) => new Point(point.X - vec.X, point.Y - vec.Y);
 
+	public static Point Parse(string text)
+	{
+		var parts = text.Split(",");
+		return new Point(int.Parse(parts[0]), int.Parse(parts[1]));
+	}
+
+	public override string ToString()
+	{
+		return $"{X},{Y}";
+	}
 }

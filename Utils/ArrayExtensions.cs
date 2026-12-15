@@ -2,6 +2,13 @@
 
 public static class ArrayExtensions
 {
+	public static TR[,] ToSameSizeArray<TA,TR>(this TA[,] map, TR initialValue)
+	{
+		var newArray = new TR[map.GetLength(0), map.GetLength(1)];
+		newArray.FillWith(initialValue);
+		return newArray;
+	}
+
 	public static char[,] ToCharArray(this string[] strings)
 	{
 		var lenght = strings.First().Length;
@@ -297,6 +304,12 @@ public static class ArrayExtensions
 		return array[point.X, point.Y];
 	}
 
+	public static T? FindValue<T>(this T[,] array, Point point) where T: struct
+	{
+		if (!point.IsWithin(array)) return null;
+		return array[point.X, point.Y];
+	}
+
 	public static IEnumerable<T> GetColumn<T>(this T[,] array, int columnNumber)
 	{
 		return Enumerable.Range(0, array.GetLength(0)).Select(x => array[x, columnNumber]);
@@ -304,7 +317,17 @@ public static class ArrayExtensions
 
 	public static IEnumerable<T> GetRow<T>(this T[,] array, int rowNumber)
 	{
-		return Enumerable.Range(0, array.GetLength(1)).Select(x => array[rowNumber, x]).ToArray();
+		return Enumerable.Range(0, array.GetLength(1)).Select(x => array[rowNumber, x]);
+	}
+
+	public static IEnumerable<ArrayItem<T>> GetColumnItems<T>(this T[,] array, int columnNumber)
+	{
+		return Enumerable.Range(0, array.GetLength(0)).Select(x => new ArrayItem<T>(new Point(x, columnNumber), array[x, columnNumber]));
+	}
+
+	public static IEnumerable<ArrayItem<T>> GetRowItems<T>(this T[,] array, int rowNumber)
+	{
+		return Enumerable.Range(0, array.GetLength(1)).Select(x => new ArrayItem<T>(new Point(rowNumber, x), array[rowNumber, x]));
 	}
 
 	public static IEnumerable<T> Flatten<T>(this T[,] items)
