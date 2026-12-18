@@ -54,6 +54,7 @@ public static class GaussJordan
 				if (rowToNormalize != row)
 				{
 					var factor = matrix[rowToNormalize, pivotColumn];
+					if (factor == 0) continue;
 					for (int col = 0; col < colCount; col++)
 					{
 						matrix[rowToNormalize, col] -= factor * matrix[row, col];
