@@ -2,7 +2,7 @@
 
 public static class ArrayExtensions
 {
-	public static TR[,] ToSameSizeArray<TA,TR>(this TA[,] map, TR initialValue)
+	public static TR[,] ToSameSizeArray<TA, TR>(this TA[,] map, TR initialValue)
 	{
 		var newArray = new TR[map.GetLength(0), map.GetLength(1)];
 		newArray.FillWith(initialValue);
@@ -144,13 +144,24 @@ public static class ArrayExtensions
 		return output;
 	}
 
-	public static void Print<T>(this T[,] array, string? separator = null)
+	public static void Print<T>(this T[,] array, string? separator = null, HashSet<Point>? highlight = null)
 	{
+		highlight ??= new HashSet<Point>();
 		for (int i = 0; i < array.GetLength(0); i++)
 		{
 			for (int j = 0; j < array.GetLength(1); j++)
 			{
-				Console.Write(array[i, j]);
+				if (highlight.Contains(new Point(i, j)))
+				{
+					Console.ForegroundColor = ConsoleColor.Red;
+					Console.Write(array[i, j]);
+					Console.ResetColor();
+				}
+				else
+				{
+					Console.Write(array[i, j]);
+				}
+
 				if (separator != null) Console.Write(separator);
 			}
 
@@ -168,6 +179,12 @@ public static class ArrayExtensions
 			}
 		}
 
+		return array;
+	}
+
+	public static T[,] SetItem<T>(this T[,] array, Point point, T value)
+	{
+		array[point.X, point.Y] = value;
 		return array;
 	}
 
@@ -304,7 +321,7 @@ public static class ArrayExtensions
 		return array[point.X, point.Y];
 	}
 
-	public static T? FindValue<T>(this T[,] array, Point point) where T: struct
+	public static T? FindValue<T>(this T[,] array, Point point) where T : struct
 	{
 		if (!point.IsWithin(array)) return null;
 		return array[point.X, point.Y];

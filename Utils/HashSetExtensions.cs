@@ -21,4 +21,15 @@ public static class HashSetExtensions
 
 		return set;
 	}
+
+	public static HashSet<T> Difference<T>(this IEnumerable<T> source, IReadOnlySet<T> toExclude)
+	{
+		var result = new HashSet<T>();
+		foreach (var item in source)
+		{
+			if (!toExclude.Contains(item)) result.Add(item);
+		}
+
+		return result;
+	}
 }
